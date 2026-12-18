@@ -2294,6 +2294,21 @@ master_ranking <- master_scoring_data %>%
   arrange(desc(final_score)) %>%
   select(geo_id, "geographic_area_name" = cleaned_geo_name, investment_grade, final_score,
          wealth_gap, migration_rate_per_1k, job_growth_pct)
+
+knitr::kable(
+  head(master_ranking, 8),
+  caption = "Top U.S. Metropolitan Statistical Areas by Composite Market Momentum Score",
+  col.names = c(
+    "GEO ID",
+    "Metropolitan Statistical Area",
+    "Investment Grade",
+    "Composite Score",
+    "Mover Wealth Gap",
+    "Net Migration<br>(per 1k)",
+    "Job Growth (%)"
+  ),
+  align = c("l", "l", "l", "l", "l", "l", "l")
+)
 ```
 
 ### 5.11.2 Projecting Future MSA Momentum and 2027 Trajectories
@@ -2344,6 +2359,25 @@ master_momentum <- master_ranking %>%
     )
   ) %>%
   arrange(desc(projected_2027_score))
+
+knitr::kable(
+  head(master_momentum, 8),
+  caption = "2027 Composite Market Momentum Projections (Top 8 U.S. MSAs)",
+  col.names = c(
+    "GEO ID",
+    "Metropolitan Statistical Area",
+    "Investment Grade",
+    "Composite Score",
+    "Mover Wealth Gap",
+    "Net Migration<br>(per 1k)",
+    "Job Growth (%)",
+    "Migration Rate (%)",
+    "Momentum Score",
+    "2027 Projected Score",
+    "2027 Trajectory"
+  ),
+  align = c("l", "l", "l", "l", "l", "l", "l", "l", "l", "l", "l")
+)
 ```
 
 ## 5.12 Spatial Mapping of Top Momentum MSAs
